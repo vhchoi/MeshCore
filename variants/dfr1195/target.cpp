@@ -47,6 +47,7 @@ SensorManager sensors;
   DISPLAY_CLASS display;
   // GPIO18 has an external 10K pull-up and the switch shorts to GND, so the button is active LOW.
   MomentaryButton user_btn(PIN_USER_BTN, 1000, true, true, false);
+  UITask ui_task(&board, &display);
 #endif
 
 #ifndef LORA_CR

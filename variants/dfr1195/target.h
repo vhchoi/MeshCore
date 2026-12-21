@@ -11,6 +11,7 @@
 #ifdef DISPLAY_CLASS
   #include <helpers/ui/ST7735Display.h>
   #include <helpers/ui/MomentaryButton.h>
+  #include <UITask.h>
 
 // ST7735Display::turnOff() releases the panel pins, and its turnOn() never restores them.
 class DFR1195Display : public ST7735Display {
@@ -47,6 +48,7 @@ extern SensorManager sensors;
 #ifdef DISPLAY_CLASS
   extern DISPLAY_CLASS display;
   extern MomentaryButton user_btn;
+  extern UITask ui_task;
 #endif
 
 bool radio_init();
