@@ -13,9 +13,9 @@
 #define BOOT_SCREEN_MILLIS   3000   // 3 seconds
 
 #ifdef PIN_STATUS_LED
-#define LED_ON_MILLIS     20
-#define LED_ON_MSG_MILLIS 200
-#define LED_CYCLE_MILLIS  4000
+#define LED_ON_MILLIS     1
+#define LED_ON_MSG_MILLIS 100
+#define LED_CYCLE_MILLIS  30000
 #endif
 
 #define LONG_PRESS_MILLIS   1200
@@ -1012,8 +1012,14 @@ void UITask::onControlDataRecv(const mesh::Packet* packet) {
 
 void UITask::userLedHandler() {
 #ifdef PIN_STATUS_LED
-  int cur_time = millis();
-  if (cur_time > next_led_change) {
+  unsigned long cur_time = millis();
+  if (hasConnection()) {
+    led_state = !LED_STATE_ON;
+    digitalWrite(PIN_STATUS_LED, !LED_STATE_ON);
+    next_led_change = cur_time + LED_CYCLE_MILLIS;
+    return;
+  }
+  if ((long)(cur_time - next_led_change) >= 0) {
     if (led_state == 0) {
       led_state = 1;
       if (_msgcount > 0) {
